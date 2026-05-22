@@ -116,17 +116,17 @@ export default function GraphCanvas({ graph, className }) {
           minZoom={0.35}
           maxZoom={1.8}
         >
-        <Background color={gridColor} gap={28} size={1} />
-        <Controls className="!border-border/80 !bg-surface/90 !shadow-panel [&_button]:!border-border/80 [&_button]:!bg-transparent [&_button]:!text-foreground" />
-        <MiniMap
-          className="!border !border-border/80 !bg-surface/90"
-          nodeColor={(node) => {
-            if (node.data?.type === "cluster") return "var(--color-danger)";
-            if (node.data?.type === "ip") return "var(--color-warning)";
-            if (node.data?.type === "fingerprint") return "var(--color-success)";
-            return "var(--color-primary)";
-          }}
-        />
+          <Background color={gridColor} gap={28} size={1} />
+          <Controls className="!border-border/80 !bg-surface/90 !shadow-panel [&_button]:!border-border/80 [&_button]:!bg-transparent [&_button]:!text-foreground" />
+          <MiniMap
+            className="!border !border-border/80 !bg-surface/90"
+            nodeColor={(node) => {
+              if (node.data?.type === "cluster") return "var(--color-danger)";
+              if (node.data?.type === "ip") return "var(--color-warning)";
+              if (node.data?.type === "fingerprint") return "var(--color-success)";
+              return "var(--color-primary)";
+            }}
+          />
         </ReactFlow>
       </div>
 
